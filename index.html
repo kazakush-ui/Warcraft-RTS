@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Warcraft RTS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;touch-action:none}
+body{background:#111;color:#f0e6d2;font-family:sans-serif;overflow:hidden;width:100vw;height:100vh;display:flex;flex-direction:column}
+#top{height:38px;background:#1c160e;border-bottom:2px solid #8c6d3f;display:flex;justify-content:space-around;align-items:center;font-size:14px;font-weight:bold;color:#ffd700}
+#c{flex:1;width:100%;background:#264218;display:block}
+#bot{height:130px;background:#1a140d;border-top:2px solid #9c7a44;display:flex;padding:6px;gap:6px}
+#info{width:38%;background:rgba(0,0,0,.5);border:1px solid #5c4726;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:center}
+#uname{font-size:13px;font-weight:bold;color:#ffcc00}
+#uhp{font-size:11px;color:#a8e6cf;margin-top:4px}
+#btns{width:62%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
+.b{background:#33281b;border:1px solid #b58d4c;border-radius:5px;color:#fff;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.b:active{background:#5c4932}
+.b span{font-size:10px;color:#ffd700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;justify-content:center;align-items:center;z-index:99}
+.hid{display:none!important}
+.box{background:#1f1912;border:2px solid #b58d4c;border-radius:10px;padding:20px;width:90%;max-width:320px;text-align:center}
+.box h2{color:#ffd700;margin-bottom:15px}
+.rb{width:100%;padding:14px;margin-top:10px;border-radius:8px;border:2px solid #8c6d3f;color:#fff;font-size:16px;font-weight:bold}
+.hu{background:#1e3a8a;border-color:#3b82f6}
+.or{background:#7f1d1d;border-color:#ef4444}
+</style>
+</head>
+<body>
+<div id="menu" class="ov"><div class="box"><h2>БИТВА РАС</h2><button class="rb hu" onclick="init('human')">🛡️ АЛЬЯНС (Люди)</button><button class="rb or" onclick="init('orc')">🪓 ОРДА (Орки)</button></div></div>
+<div id="over" class="ov hid"><div class="box"><h2 id="otitle">ПОБЕДА!</h2><button class="rb" onclick="location.reload()">Заново</button></div></div>
+<div id="top"><div>💰 <b id="g">250</b></div><div>🌲 <b id="w">150</b></div><div>🍖 <b id="f">1/5</b></div><div id="rtag" style="color:#6cf">РАСА</div></div>
+<canvas id="c"></canvas>
+<div id="bot"><div id="info"><div id="uname">Выбор</div><div id="uhp">Тапни по юниту</div></div><div id="btns"></div></div>
+<script src="game.js"></script>
+</body>
+</html>
