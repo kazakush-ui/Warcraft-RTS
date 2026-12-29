@@ -3,32 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Warcraft 3D RTS</title>
+<title>Warcraft 3D</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
 body{background:#090d07;color:#f5ebd6;font-family:sans-serif;overflow:hidden;width:100vw;height:100vh;display:flex;flex-direction:column}
-#top{height:42px;background:linear-gradient(180deg,#2e2315,#140e08);border-bottom:2px solid #b58d4c;display:flex;justify-content:space-around;align-items:center;font-size:14px;font-weight:bold;color:#ffd700;z-index:10;box-shadow:0 3px 10px #000}
+#top{height:42px;background:linear-gradient(180deg,#2e2315,#140e08);border-bottom:2px solid #b58d4c;display:flex;justify-content:space-around;align-items:center;font-size:14px;font-weight:bold;color:#ffd700;z-index:10}
 #gl{flex:1;width:100%;display:block;touch-action:none}
 #bot{height:132px;background:linear-gradient(180deg,#241b11,#100b06);border-top:2px solid #b58d4c;display:flex;padding:6px;gap:6px;z-index:10}
 #info{width:36%;background:rgba(0,0,0,.65);border:1px solid #7a5c2e;border-radius:8px;padding:7px;display:flex;flex-direction:column;justify-content:center}
 #uname{font-size:13px;font-weight:bold;color:#ffcc00}
 #uhp{font-size:11px;color:#86efac;margin-top:4px}
 #btns{width:64%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
-.b{background:linear-gradient(180deg,#4a3925,#241b11);border:1px solid #d4a759;border-radius:7px;color:#fff;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.b{background:linear-gradient(180deg,#4a3925,#241b11);border:1px solid #d4a759;border-radius:7px;color:#fff;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .b span{font-size:10px;color:#ffd700;margin-top:2px}
 #menu,#over{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;z-index:99;background:radial-gradient(circle at top,#1b4225,#060d08)}
 .box{background:rgba(24,18,12,.95);border:2px solid #d4a759;border-radius:16px;padding:24px;width:90%;max-width:340px;text-align:center;box-shadow:0 10px 40px #000}
-.box h1{color:#ffd700;font-size:22px;margin-bottom:8px;text-shadow:0 2px 6px #000}
+.box h1{color:#ffd700;font-size:22px;margin-bottom:8px}
 .box p{color:#d6c7b2;font-size:13px;margin-bottom:16px}
-.rb{width:100%;padding:15px;margin-top:10px;border-radius:10px;border:2px solid #8c6d3f;color:#fff;font-size:16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.rb{width:100%;padding:15px;margin-top:10px;border-radius:10px;border:2px solid #8c6d3f;color:#fff;font-size:16px;font-weight:bold}
 .hu{background:linear-gradient(180deg,#2563eb,#1e3a8a);border-color:#60a5fa}
 .or{background:linear-gradient(180deg,#dc2626,#7f1d1d);border-color:#f87171}
 .hid{display:none!important}
 </style>
-<script src="https://cloudflare.com"></script>
+<script src="https://unpkg.com"></script>
 </head>
 <body>
-<div id="menu"><div class="box"><h1>⚔️ WARCRAFT 3D</h1><p>🌲 Настоящее 3D: строй цитадель, руби лес, добывай золото и круши врага!</p><button class="rb hu" onclick="go('human')">🛡️ АЛЬЯНС (Люди)</button><button class="rb or" onclick="go('orc')">🪓 ОРДА (Орки)</button></div></div>
+<div id="menu"><div class="box"><h1>⚔️ WARCRAFT 3D</h1><p>🌲 Настоящее 3D: строй цитадель, руби лес, копай золото и сокруши врага!</p><button class="rb hu" onclick="go('human')">🛡️ АЛЬЯНС (Люди)</button><button class="rb or" onclick="go('orc')">🪓 ОРДА (Орки)</button></div></div>
 <div id="over" class="hid"><div class="box"><h1 id="otitle">ПОБЕДА!</h1><button class="rb hu" onclick="location.reload()">Играть снова</button></div></div>
 <div id="top"><div>💰 <b id="g">300</b></div><div>🌲 <b id="w">200</b></div><div>🍖 <b id="f">1/5</b></div><div id="rt">РАСА</div></div>
 <div id="gl"></div>
@@ -39,9 +39,9 @@ var un=[],bd=[],tr=[],mn=[],fx=[],sel=null,bm=null,ov=false,dr=false,sx=0,sy=0,m
 var NM={human:{n:'Альянс',c:'#60a5fa',th:'Ратуша',fa:'Ферма',ba:'Казармы',tw:'Башня',wk:'Крестьянин',me:'Пехотинец',rn:'Стрелок',hr:'Паладин'},orc:{n:'Орда',c:'#f87171',th:'Дом Вождей',fa:'Логово',ba:'Бараки',tw:'Вышка',wk:'Раб',me:'Бугай',rn:'Охотник',hr:'Мастер Клинка'}};
 
 function mat(col,em){return new THREE.MeshStandardMaterial({color:col,roughness:0.65,metalness:0.15,emissive:em||0});}
-function box(w,h,d,col,x,y,z,em){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col,em));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;}
-function cyl(rt,rb,h,col,x,y,z,sg){var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,sg||8),mat(col));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;}
-function con(r,h,col,x,y,z,sg){var m=new THREE.Mesh(new THREE.ConeGeometry(r,h,sg||8),mat(col));m.position.set(x,y,z);m.castShadow=true;return m;}
+function bx(w,h,d,col,x,y,z,em){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col,em));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;}
+function cy(rt,rb,h,col,x,y,z,sg){var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,sg||8),mat(col));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;}
+function cn(r,h,col,x,y,z,sg){var m=new THREE.Mesh(new THREE.ConeGeometry(r,h,sg||8),mat(col));m.position.set(x,y,z);m.castShadow=true;return m;}
 
 function init3D(){
 var el=document.getElementById('gl');
@@ -50,14 +50,13 @@ cam=new THREE.PerspectiveCamera(42,el.clientWidth/el.clientHeight,0.1,160);
 ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(el.clientWidth,el.clientHeight);ren.setPixelRatio(Math.min(window.devicePixelRatio,2));
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
 el.appendChild(ren.domElement);
-sc.add(new THREE.AmbientLight(0xdbeafe,0.55));
-var dl=new THREE.DirectionalLight(0xfffbeb,1.15);dl.position.set(25,45,20);dl.castShadow=true;
+sc.add(new THREE.AmbientLight(0xdbeafe,0.6));
+var dl=new THREE.DirectionalLight(0xfffbeb,1.2);dl.position.set(25,45,20);dl.castShadow=true;
 dl.shadow.mapSize.width=1024;dl.shadow.mapSize.height=1024;
 dl.shadow.camera.left=-45;dl.shadow.camera.right=45;dl.shadow.camera.top=45;dl.shadow.camera.bottom=-45;
 sc.add(dl);
 var gnd=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:0x2d5a22,roughness:0.9}));
 gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;sc.add(gnd);
-// Дорога и камни
 for(var i=-22;i<=22;i+=1.8){
 var rd=new THREE.Mesh(new THREE.CircleGeometry(1.7,8),mat(0x6b4e31));
 rd.rotation.x=-Math.PI/2;rd.position.set(i+Math.sin(i*0.2)*2,0.02,i);rd.receiveShadow=true;sc.add(rd);
@@ -73,19 +72,19 @@ el.onpointerup=function(e){dr=false;if(!mv)tap3D(e);};
 
 function mkTree(x,z){
 var gr=new THREE.Group();gr.position.set(x,0,z);
-gr.add(cyl(0.22,0.32,1.6,0x5c2d16,0,0.8,0,6));
-gr.add(con(1.4,2.2,0x14532d,0,2.1,0,7));
-gr.add(con(1.1,2.0,0x16a34a,0,3.1,0,7));
-gr.add(con(0.75,1.6,0x22c55e,0,4.0,0,7));
+gr.add(cy(0.22,0.32,1.6,0x5c2d16,0,0.8,0,6));
+gr.add(cn(1.4,2.2,0x14532d,0,2.1,0,7));
+gr.add(cn(1.1,2.0,0x16a34a,0,3.1,0,7));
+gr.add(cn(0.75,1.6,0x22c55e,0,4.0,0,7));
 sc.add(gr);return{x:x,z:z,w:150,m:gr};
 }
 
 function mkMine(x,z){
 var gr=new THREE.Group();gr.position.set(x,0,z);
-gr.add(cyl(1.8,2.6,2.2,0x57534e,0,1.1,0,7));
-gr.add(box(1.2,1.3,0.6,0x0c0a09,0,0.65,1.9));
-gr.add(box(0.5,0.4,0.5,0xfacc15,-1.4,0.3,1.8,0x854d0e));
-gr.add(box(0.6,0.5,0.5,0xfacc15,1.5,0.35,1.6,0x854d0e));
+gr.add(cy(1.8,2.6,2.2,0x57534e,0,1.1,0,7));
+gr.add(bx(1.2,1.3,0.6,0x0c0a09,0,0.65,1.9));
+gr.add(bx(0.5,0.4,0.5,0xfacc15,-1.4,0.3,1.8,0x854d0e));
+gr.add(bx(0.6,0.5,0.5,0xfacc15,1.5,0.35,1.6,0x854d0e));
 sc.add(gr);return{x:x,z:z,g:5000,m:gr};
 }
 
@@ -94,26 +93,26 @@ var gr=new THREE.Group();gr.position.set(x,0,z);
 var scf=t==='th'?1.25:(t==='fa'?0.75:1.0);gr.scale.set(scf,scf,scf);
 if(r==='human'){
 if(t==='tw'){
-gr.add(cyl(0.7,0.9,3.6,0x94a3b8,0,1.8,0,8));
-gr.add(con(1.1,1.5,0x1d4ed8,0,4.3,0,8));
-gr.add(new THREE.Mesh(new THREE.SphereGeometry(0.35),mat(0x38bdf8,0x0284c7)).translateY(5.1));
+gr.add(cy(0.7,0.9,3.6,0x94a3b8,0,1.8,0,8));
+gr.add(cn(1.1,1.5,0x1d4ed8,0,4.3,0,8));
+var orb=new THREE.Mesh(new THREE.SphereGeometry(0.35),mat(0x38bdf8,0x0284c7));orb.position.y=5.1;gr.add(orb);
 }else{
-gr.add(box(2.8,2.0,2.8,0xcbd5e1,0,1.0,0));
-gr.add(con(2.3,1.6,0x1d4ed8,0,2.8,0,4)).rotation.y=Math.PI/4;
-gr.add(box(0.8,1.1,0.2,0x451a03,0,0.55,1.4));
-if(t==='th'){gr.add(cyl(0.4,0.45,2.8,0x94a3b8,-1.4,1.4,1.4));gr.add(con(0.6,1.0,0x2563eb,-1.4,3.3,1.4));gr.add(cyl(0.4,0.45,2.8,0x94a3b8,1.4,1.4,1.4));gr.add(con(0.6,1.0,0x2563eb,1.4,3.3,1.4));}
+gr.add(bx(2.8,2.0,2.8,0xcbd5e1,0,1.0,0));
+var rf=cn(2.3,1.6,0x1d4ed8,0,2.8,0,4);rf.rotation.y=Math.PI/4;gr.add(rf);
+gr.add(bx(0.8,1.1,0.2,0x451a03,0,0.55,1.4));
+if(t==='th'){gr.add(cy(0.4,0.45,2.8,0x94a3b8,-1.4,1.4,1.4));gr.add(cn(0.6,1.0,0x2563eb,-1.4,3.3,1.4));gr.add(cy(0.4,0.45,2.8,0x94a3b8,1.4,1.4,1.4));gr.add(cn(0.6,1.0,0x2563eb,1.4,3.3,1.4));}
 }
 }else{
 if(t==='tw'){
-gr.add(cyl(0.6,0.85,3.5,0x78350f,0,1.75,0,6));
-gr.add(box(1.5,0.8,1.5,0x991b1b,0,3.6,0));
-gr.add(new THREE.Mesh(new THREE.SphereGeometry(0.35),mat(0xf97316,0xea580c)).translateY(4.3));
+gr.add(cy(0.6,0.85,3.5,0x78350f,0,1.75,0,6));
+gr.add(bx(1.5,0.8,1.5,0x991b1b,0,3.6,0));
+var fob=new THREE.Mesh(new THREE.SphereGeometry(0.35),mat(0xf97316,0xea580c));fob.position.y=4.3;gr.add(fob);
 }else{
-gr.add(cyl(1.4,1.7,1.8,0x78350f,0,0.9,0,7));
-gr.add(con(1.8,1.6,0xb91c1c,0,2.5,0,7));
-gr.add(box(0.8,1.1,0.2,0x1c1917,0,0.55,1.5));
-gr.add(con(0.15,1.1,0xf8fafc,-1.3,0.9,1.2)).rotation.z=0.4;
-gr.add(con(0.15,1.1,0xf8fafc,1.3,0.9,1.2)).rotation.z=-0.4;
+gr.add(cy(1.4,1.7,1.8,0x78350f,0,0.9,0,7));
+gr.add(cn(1.8,1.6,0xb91c1c,0,2.5,0,7));
+gr.add(bx(0.8,1.1,0.2,0x1c1917,0,0.55,1.5));
+var t1=cn(0.15,1.1,0xf8fafc,-1.3,0.9,1.2);t1.rotation.z=0.4;gr.add(t1);
+var t2=cn(0.15,1.1,0xf8fafc,1.3,0.9,1.2);t2.rotation.z=-0.4;gr.add(t2);
 }
 }
 var hb=new THREE.Mesh(new THREE.PlaneGeometry(2.4,0.25),new THREE.MeshBasicMaterial({color:0x22c55e,side:THREE.DoubleSide}));
@@ -128,21 +127,26 @@ var gr=new THREE.Group();gr.position.set(x,0,z);
 if(t==='hr')gr.scale.set(1.3,1.3,1.3);
 var bc=r==='human'?(t==='wk'?0x92400e:0x2563eb):0x16a34a;
 var hc=r==='human'?0xfed7aa:0x22c55e;
-gr.add(box(0.22,0.55,0.22,0x1e293b,-0.16,0.28,0));
-gr.add(box(0.22,0.55,0.22,0x1e293b,0.16,0.28,0));
-gr.add(box(0.65,0.75,0.4,bc,0,0.9,0));
-if(r==='orc')gr.add(box(0.68,0.25,0.44,0x991b1b,0,0.62,0));
-gr.add(new THREE.Mesh(new THREE.SphereGeometry(0.28,10,10),mat(hc)).translateY(1.52));
-if(r==='human'&&t!=='wk')gr.add(con(0.32,0.35,0x94a3b8,0,1.75,0,8));
+gr.add(bx(0.22,0.55,0.22,0x1e293b,-0.16,0.28,0));
+gr.add(bx(0.22,0.55,0.22,0x1e293b,0.16,0.28,0));
+gr.add(bx(0.65,0.75,0.4,bc,0,0.9,0));
+if(r==='orc')gr.add(bx(0.68,0.25,0.44,0x991b1b,0,0.62,0));
+var hd=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,10),mat(hc));hd.position.y=1.52;gr.add(hd);
+if(r==='human'&&t!=='wk')gr.add(cn(0.32,0.35,0x94a3b8,0,1.75,0,8));
 var wp=new THREE.Group();wp.position.set(0.42,0.95,0.1);
-if(t==='wk'){wp.add(cyl(0.04,0.04,0.9,0x78350f,0,0.2,0,5));wp.add(box(0.45,0.08,0.08,0xcbd5e1,0,0.6,0));}
-else if(t==='rn'){wp.add(cyl(0.04,0.04,1.0,0x92400e,0,0.1,0.2,5));}
-else{wp.add(box(0.1,1.0,0.16,0xe2e8f0,0,0.35,0.1,t==='hr'?0xfacc15:0));}
+if(t==='wk'){wp.add(cy(0.04,0.04,0.9,0x78350f,0,0.2,0,5));wp.add(bx(0.45,0.08,0.08,0xcbd5e1,0,0.6,0));}
+else if(t==='rn'){wp.add(cy(0.04,0.04,1.0,0x92400e,0,0.1,0.2,5));}
+else{wp.add(bx(0.1,1.0,0.16,0xe2e8f0,0,0.35,0.1,t==='hr'?0xfacc15:0));}
 gr.add(wp);
-if(r==='human'&&t==='me')gr.add(box(0.12,0.65,0.45,0x3b82f6,-0.4,0.9,0.1));
+if(r==='human'&&t==='me')gr.add(bx(0.12,0.65,0.45,0x3b82f6,-0.4,0.9,0.1));
 var bag=new THREE.Mesh(new THREE.SphereGeometry(0.25),mat(0xfacc15));bag.position.set(0,1.1,-0.35);bag.visible=false;gr.add(bag);
 var hb=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.14),new THREE.MeshBasicMaterial({color:0x22c55e,side:THREE.DoubleSide}));
 hb.position.set(0,2.15,0);hb.rotation.x=-0.5;gr.add(hb);
 sc.add(gr);
 var hp=80,a=6,g=1.6,v=0.11;
 if(t==='me'){hp=190;a=18;g=1.8;v=0.095;}if(t==='rn'){hp=130;a=22;g=8.5;v=0.1;}if(t==='hr'){hp=400;a=42;g=2.0;v=0.12;}
+un.push({s:s,r:r,t:t,x:x,z:z,h:hp,m:hp,a:a,g:g,v:v,tx:x,tz:z,o:null,st:'id',cg:0,ct:null,q:0,d:0.9,gr:gr,wp:wp,bag:bag,hb:hb});
+}
+
+function shoot(x1,z1,x2,z2,col){
+var m=new THREE.Mesh(new THREE.SphereGeometry(0.18),new THREE.MeshBasicMaterial({color:col}));
