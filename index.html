@@ -5,33 +5,210 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Warcraft RTS</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;touch-action:none}
-body{background:#111;color:#f0e6d2;font-family:sans-serif;overflow:hidden;width:100vw;height:100vh;display:flex;flex-direction:column}
-#top{height:38px;background:#1c160e;border-bottom:2px solid #8c6d3f;display:flex;justify-content:space-around;align-items:center;font-size:14px;font-weight:bold;color:#ffd700}
-#c{flex:1;width:100%;background:#264218;display:block}
-#bot{height:130px;background:#1a140d;border-top:2px solid #9c7a44;display:flex;padding:6px;gap:6px}
-#info{width:38%;background:rgba(0,0,0,.5);border:1px solid #5c4726;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:center}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+body{background:#0b130b;color:#f0e6d2;font-family:sans-serif;overflow:hidden;width:100vw;height:100vh;display:flex;flex-direction:column}
+#top{height:40px;background:linear-gradient(180deg,#2b2114,#140f09);border-bottom:2px solid #9c7a44;display:flex;justify-content:space-around;align-items:center;font-size:14px;font-weight:bold;color:#ffd700;z-index:5}
+#c{flex:1;width:100%;display:block;touch-action:none}
+#bot{height:135px;background:linear-gradient(180deg,#241b11,#120d08);border-top:2px solid #9c7a44;display:flex;padding:6px;gap:6px;z-index:5}
+#info{width:38%;background:rgba(0,0,0,.6);border:1px solid #6e532b;border-radius:6px;padding:6px;display:flex;flex-direction:column;justify-content:center}
 #uname{font-size:13px;font-weight:bold;color:#ffcc00}
-#uhp{font-size:11px;color:#a8e6cf;margin-top:4px}
+#uhp{font-size:11px;color:#86efac;margin-top:4px}
 #btns{width:62%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
-.b{background:#33281b;border:1px solid #b58d4c;border-radius:5px;color:#fff;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.b:active{background:#5c4932}
-.b span{font-size:10px;color:#ffd700}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;justify-content:center;align-items:center;z-index:99}
+.b{background:linear-gradient(180deg,#423322,#241b11);border:1px solid #c49a52;border-radius:6px;color:#fff;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.b:active{background:#634d34;transform:scale(.96)}
+.b span{font-size:10px;color:#ffd700;margin-top:2px}
+#menu,#over{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;z-index:50}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.box{position:relative;z-index:2;background:rgba(24,18,12,.9);border:2px solid #c49a52;border-radius:14px;padding:22px;width:90%;max-width:340px;text-align:center;box-shadow:0 0 30px #000}
+.box h1{color:#ffd700;font-size:22px;margin-bottom:6px}
+.box p{color:#d6c7b2;font-size:13px;margin-bottom:14px}
+.rb{width:100%;padding:14px;margin-top:10px;border-radius:10px;border:2px solid #8c6d3f;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.hu{background:linear-gradient(180deg,#2563eb,#1e3a8a);border-color:#60a5fa}
+.or{background:linear-gradient(180deg,#dc2626,#7f1d1d);border-color:#f87171}
 .hid{display:none!important}
-.box{background:#1f1912;border:2px solid #b58d4c;border-radius:10px;padding:20px;width:90%;max-width:320px;text-align:center}
-.box h2{color:#ffd700;margin-bottom:15px}
-.rb{width:100%;padding:14px;margin-top:10px;border-radius:8px;border:2px solid #8c6d3f;color:#fff;font-size:16px;font-weight:bold}
-.hu{background:#1e3a8a;border-color:#3b82f6}
-.or{background:#7f1d1d;border-color:#ef4444}
 </style>
 </head>
 <body>
-<div id="menu" class="ov"><div class="box"><h2>БИТВА РАС</h2><button class="rb hu" onclick="init('human')">🛡️ АЛЬЯНС (Люди)</button><button class="rb or" onclick="init('orc')">🪓 ОРДА (Орки)</button></div></div>
-<div id="over" class="ov hid"><div class="box"><h2 id="otitle">ПОБЕДА!</h2><button class="rb" onclick="location.reload()">Заново</button></div></div>
-<div id="top"><div>💰 <b id="g">250</b></div><div>🌲 <b id="w">150</b></div><div>🍖 <b id="f">1/5</b></div><div id="rtag" style="color:#6cf">РАСА</div></div>
+<div id="menu">
+<canvas id="bg"></canvas>
+<div class="box">
+<h1>⚔️ БИТВА ЗА АЗЕРОТ</h1>
+<p>Строй базу, руби лес, добывай золото и круши врага!</p>
+<button class="rb hu" onclick="startGame('human')">🛡️ АЛЬЯНС (Люди)</button>
+<button class="rb or" onclick="startGame('orc')">🪓 ОРДА (Орки)</button>
+</div>
+</div>
+<div id="over" class="hid">
+<div class="box">
+<h1 id="otitle">ПОБЕДА!</h1>
+<button class="rb hu" onclick="location.reload()">Играть снова</button>
+</div>
+</div>
+<div id="top">
+<div>💰 <b id="g">300</b></div>
+<div>🌲 <b id="w">200</b></div>
+<div>🍖 <b id="f">1/5</b></div>
+<div id="rtag" style="color:#60a5fa">РАСА</div>
+</div>
 <canvas id="c"></canvas>
-<div id="bot"><div id="info"><div id="uname">Выбор</div><div id="uhp">Тапни по юниту</div></div><div id="btns"></div></div>
-<script src="game.js"></script>
-</body>
-</html>
+<div id="bot">
+<div id="info"><div id="uname">Ничего не выбрано</div><div id="uhp">Тапни по юниту или зданию</div></div>
+<div id="btns"></div>
+</div>
+<script>
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+let ff=[];
+function drawBg(){
+if(document.getElementById('menu').classList.contains('hid'))return;
+let w=bg.width=window.innerWidth,h=bg.height=window.innerHeight;
+let grd=bx.createLinearGradient(0,0,0,h);
+grd.addColorStop(0,'#09151e');grd.addColorStop(0.55,'#132a18');grd.addColorStop(1,'#091409');
+bx.fillStyle=grd;bx.fillRect(0,0,w,h);
+bx.fillStyle='rgba(255,245,200,0.15)';bx.beginPath();bx.arc(w*0.5,h*0.16,55,0,7);bx.fill();
+bx.fillStyle='#fef08a';bx.beginPath();bx.arc(w*0.5,h*0.16,32,0,7);bx.fill();
+for(let i=0;i<18;i++){
+let tx=(w/16)*i,th=110+(i%4)*35;
+bx.fillStyle=i%2===0?'#0c2211':'#112e17';
+bx.beginPath();bx.moveTo(tx-35,h*0.78);bx.lineTo(tx,h*0.78-th);bx.lineTo(tx+35,h*0.78);bx.fill();
+}
+bx.fillStyle='#0c190c';bx.fillRect(0,h*0.76,w,h*0.24);
+let lx=w*0.18,ly=h*0.74;
+bx.fillStyle='#1e3a8a';bx.fillRect(lx-14,ly-35,28,36);
+bx.fillStyle='#94a3b8';bx.beginPath();bx.arc(lx,ly-44,11,0,7);bx.fill();
+bx.fillStyle='#3b82f6';bx.fillRect(lx-22,ly-32,12,24);
+bx.strokeStyle='#e2e8f0';bx.lineWidth=3;bx.beginPath();bx.moveTo(lx+16,ly-15);bx.lineTo(lx+26,ly-55);bx.stroke();
+let rx=w*0.82,ry=h*0.74;
+bx.fillStyle='#15803d';bx.fillRect(rx-16,ry-38,32,38);
+bx.beginPath();bx.arc(rx,ry-47,12,0,7);bx.fill();
+bx.fillStyle='#7f1d1d';bx.fillRect(rx-16,ry-20,32,12);
+bx.strokeStyle='#78350f';bx.lineWidth=4;bx.beginPath();bx.moveTo(rx-18,ry-10);bx.lineTo(rx-28,ry-58);bx.stroke();
+bx.fillStyle='#cbd5e1';bx.beginPath();bx.arc(rx-28,ry-56,12,0.5,2.8);bx.fill();
+if(ff.length<25)ff.push({x:Math.random()*w,y:Math.random()*h,s:Math.random()*2+1,sp:Math.random()*0.6+0.2});
+bx.fillStyle='#fde047';
+ff.forEach(f=>{f.y-=f.sp;f.x+=Math.sin(f.y*0.03)*0.5;if(f.y<0)f.y=h;bx.beginPath();bx.arc(f.x,f.y,f.s,0,7);bx.fill();});
+requestAnimationFrame(drawBg);
+}
+drawBg();
+
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+let W,H,cam={x:0,y:0},race='human',gold=300,wood=200,food=1,maxFood=5;
+let eGold=350,eWood=250,eFood=1,eMaxFood=5;
+let units=[],blds=[],trees=[],mines=[],sel=null,bMode=null,over=false,drag=false,sx=0,sy=0,moved=false;
+
+function getName(r,k){
+const h={name:'Альянс',col:'#3b82f6',th:'Ратуша',farm:'Ферма',bar:'Казармы',twr:'Башня',wrk:'Крестьянин',mel:'Пехотинец',rng:'Стрелок',hero:'Паладин'};
+const o={name:'Орда',col:'#ef4444',th:'Дом Вождей',farm:'Логово',bar:'Бараки',twr:'Вышка',wrk:'Раб',mel:'Бугай',rng:'Охотник',hero:'Мастер Клинка'};
+return(r==='human'?h:o)[k];
+}
+
+function resize(){W=c.width=c.clientWidth;H=c.height=c.clientHeight;}
+window.addEventListener('resize',resize);resize();
+
+function startGame(r){
+race=r;
+document.getElementById('menu').classList.add('hid');
+document.getElementById('rtag').innerText=getName(r,'name');
+document.getElementById('rtag').style.color=getName(r,'col');
+let er=r==='human'?'orc':'human';
+mines=[{x:130,y:340,g:5000},{x:1370,y:1160,g:5000}];
+trees=[];
+for(let i=0;i<55;i++){
+let tx=140+Math.random()*1220,ty=120+Math.random()*1260;
+if(Math.hypot(tx-240,ty-220)>160&&Math.hypot(tx-1260,ty-1260)>160)trees.push({x:tx,y:ty,w:150});
+}
+blds=[
+{id:1,side:'p',race:r,type:'th',x:240,y:210,hp:1000,maxHp:1000,r:34,timer:0},
+{id:2,side:'e',race:er,type:'th',x:1260,y:1260,hp:1000,maxHp:1000,r:34,timer:0}
+];
+units=[];
+spawnUnit('p',r,'wrk',240,280);
+spawnUnit('e',er,'wrk',1210,1190);
+updateUI();
+requestAnimationFrame(loop);
+setInterval(aiTick,2500);
+}
+
+function spawnUnit(side,r,type,x,y){
+let hp=80,dmg=6,rng=25,spd=1.9,rad=13;
+if(type==='mel'){hp=190;dmg=18;rng=28;spd=1.7;}
+if(type==='rng'){hp=130;dmg=22;rng=135;spd=1.8;}
+if(type==='hero'){hp=400;dmg=42;rng=32;spd=2.1;rad=16;}
+units.push({id:Math.random(),side:side,race:r,type:type,x:x,y:y,hp:hp,maxHp:hp,dmg:dmg,rng:rng,spd:spd,tx:x,ty:y,aim:null,state:'idle',cargo:0,cType:null,timer:0,r:rad});
+}
+
+c.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;});
+c.addEventListener('pointermove',e=>{
+if(!drag)return;
+let dx=e.clientX-sx,dy=e.clientY-sy;
+if(Math.hypot(dx,dy)>6)moved=true;
+if(moved){cam.x=Math.max(0,Math.min(1500-W,cam.x-dx));cam.y=Math.max(0,Math.min(1500-H,cam.y-dy));sx=e.clientX;sy=e.clientY;}
+});
+c.addEventListener('pointerup',e=>{drag=false;if(!moved)handleTap(e.clientX+cam.x,e.clientY-40+cam.y);});
+
+function handleTap(wx,wy){
+if(over)return;
+if(bMode&&sel&&sel.type==='wrk'){
+let cg=bMode==='farm'?60:(bMode==='bar'?120:90);
+let cw=bMode==='farm'?20:(bMode==='bar'?60:50);
+if(gold>=cg&&wood>=cw){
+gold-=cg;wood-=cw;
+let hp=bMode==='farm'?300:(bMode==='twr'?450:600);
+blds.push({id:Math.random(),side:'p',race:race,type:bMode,x:wx,y:wy,hp:hp,maxHp:hp,r:bMode==='farm'?22:28,timer:0});
+if(bMode==='farm')maxFood+=5;
+sel.tx=wx;sel.ty=wy;sel.state='move';
+}
+bMode=null;updateUI();return;
+}
+let clicked=units.concat(blds).find(o=>Math.hypot(o.x-wx,o.y-wy)<=o.r+14);
+let mine=mines.find(m=>Math.hypot(m.x-wx,m.y-wy)<=36&&m.g>0);
+let tree=trees.find(t=>Math.hypot(t.x-wx,t.y-wy)<=24&&t.w>0);
+if(clicked&&clicked.side==='p'){sel=clicked;bMode=null;updateUI();return;}
+if(sel&&sel.side==='p'&&sel.spd){
+if(clicked&&clicked.side==='e'){sel.aim=clicked;sel.state='attack';}
+else if(sel.type==='wrk'&&mine){sel.aim=mine;sel.state='mine';}
+else if(sel.type==='wrk'&&tree){sel.aim=tree;sel.state='chop';}
+else{sel.aim=null;sel.tx=wx;sel.ty=wy;sel.state='move';}
+}else{sel=null;updateUI();}
+}
+
+function cmd(act){
+if(!sel||over)return;
+if(act.indexOf('build_')===0){bMode=act.replace('build_','');document.getElementById('uhp').innerText='Тапни на траву для постройки!';return;}
+if(act==='all_atk'){
+let eb=blds.find(b=>b.side==='e')||units.find(u=>u.side==='e');
+if(eb)units.filter(u=>u.side==='p'&&u.type!=='wrk').forEach(u=>{u.aim=eb;u.state='attack';});
+return;
+}
+let cg=act==='wrk'?50:(act==='mel'?80:(act==='rng'?100:220));
+let cw=act==='wrk'?0:(act==='mel'?20:(act==='rng'?40:100));
+let cf=act==='hero'?2:1;
+if(gold>=cg&&wood>=cw&&food+cf<=maxFood){
+gold-=cg;wood-=cw;food+=cf;
+spawnUnit('p',race,act,sel.x,sel.y+45);
+updateUI();
+}
+}
+
+function mkBtn(txt,sub,fn){
+let b=document.createElement('button');
+b.className='b';
+b.innerHTML=txt+(sub?'<span>'+sub+'</span>':'');
+b.onclick=fn;
+document.getElementById('btns').appendChild(b);
+}
+
+function updateUI(){
+document.getElementById('g').innerText=gold;
+document.getElementById('w').innerText=wood;
+document.getElementById('f').innerText=food+'/'+maxFood;
+let btns=document.getElementById('btns');btns.innerHTML='';
+if(!sel||sel.hp<=0){
+sel=null;
+document.getElementById('uname').innerText='Ничего не выбрано';
+document.getElementById('uhp').innerText='Свайп - камера, тап - выбор';
+mkBtn('⚔️ ВСЯ АРМИЯ В АТАКУ','',()=>cmd('all_atk'));
+return;
+}
+document.getElementById('uname').innerText=getName(sel.race,sel.type);
+document.getElementById('uhp').innerText='Здоровье: '+Math.ceil(sel.hp)+'/'+sel.maxHp;
+if(sel.type==='th'){
